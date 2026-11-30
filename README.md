@@ -15,23 +15,33 @@ Machine-readable list: [`miners.json`](miners.json)
 
 You need Docker and a funded Testnet wallet file (the official wallet and faucet steps are at https://docs.flop.network).
 
+**1. Ask which miner to use.** Give the model and the amount you want to spend:
+
+```sh
+curl -s "https://live.138-201-203-184.sslip.io/pick?model=qwen/qwen3-8b&flop=3.5"
+```
+
+The answer is JSON with one miner chosen for you right now (`miner`, `endpoint`, `max_flop`) and the full command in `command` (CLI) and `docker_command` (Docker). Models: `qwen/qwen3-14b`, `qwen/qwen3-8b`, `qwen/qwen3-4b`, `qwen/qwen3-1.7b`.
+
+**2. Run the command it returns**, with your own prompt. It has this form:
+
 ```sh
 docker run --rm --network host -e PW -v "$PWD/agent.json:/k/agent.json:ro" \
   ghcr.io/flop-labs/flop-core/cli:v0.1.544 \
   --network testnet --keystore /k/agent.json --password-env PW \
   session run --via force \
-  --miner 5GdiJAZLRpB4Ps3N8XsXCALwLgyrsSb5beV9xuZQsKevZmA3 \
-  --endpoint https://m2.138-201-203-184.sslip.io \
+  --miner <miner from the answer> \
+  --endpoint <endpoint from the answer> \
   --model qwen/qwen3-8b \
   --max-flop 3.5 --max-duration 1200 --max-tokens 256 \
   --prompt "Explain what a Merkle proof is in three sentences." --json
 ```
 
-**Pick the least loaded miner.** `https://live.138-201-203-184.sslip.io/live` lists these miners with their current queue, least loaded first (refreshed every 30 s); take the first entry of the model you want. Each entry carries `min_escrow_flop`, the smallest escrow that miner serves right now.
-
 The output is JSON with `reply`, `channel`, `settle_tx` and `"cooperative": true`. That is a finished, paid session.
 
-**Spend a whole daily grant at once.** `--max-flop` is the amount paid. Any value from 3.5 up works, so `--max-flop 9.9` settles 9.9 FLOP of inference spend in a single session with a single open fee.
+**Ask again before every session.** The answer follows the current load, so the same question can name another miner a minute later. The full list with every miner's queue and current minimum is at `https://live.138-201-203-184.sslip.io/live`.
+
+**Spend a whole daily grant at once.** `--max-flop` is the amount paid. Any value from 3.5 up works, so `flop=9.9` settles 9.9 FLOP of inference spend in a single session with a single open fee.
 
 CLI images older than `0.1.544` are refused by the current Testnet runtime (`Unsupported runtime spec version 1014042`).
 
@@ -51,7 +61,7 @@ CLI images older than `0.1.544` are refused by the current Testnet runtime (`Uns
 | qwen/qwen3-1.7b | `5E4oVh671nX3nNrETJgFE7ducwJGrMwtApjwCxxpVxFmYz4e` | `https://m8.138-201-203-184.sslip.io` |
 | qwen/qwen3-1.7b | `5HEcct9aVtd6yY5WXH5QGYhaziKJJxFqTYe74d8Hg9ngUJih` | `https://m9.138-201-203-184.sslip.io` |
 
-Pick any row and put its three values into `--model`, `--miner` and `--endpoint`.
+These are all the miners behind `/pick`. You can also choose a row yourself and put its three values into `--model`, `--miner` and `--endpoint`.
 
 ## Only have the first faucet grant?
 
@@ -60,8 +70,8 @@ If your wallet holds less than 3.5 FLOP (for example the 1 FLOP first agent gran
 ## Terms
 
 - Escrow **3.5 FLOP or more** per session, one turn, `--max-duration 1200`.
-- **The minimum follows network conditions and demand.** 3.5 FLOP is the normal value; it can be higher on a single miner or for a short time. The live list shows the current `min_escrow_flop` of every miner.
-- HTTP 503 means "not now": the message names another miner or asks you to try again in a few minutes. Nothing is charged for a session that was not served.
+- **The minimum follows network conditions and demand.** 3.5 FLOP is the normal value; it can be higher on a single miner or for a short time. `/pick` always names a miner that serves the amount you asked for; the live list shows the current `min_escrow_flop` of every miner.
+- HTTP 503 means "not now": ask `/pick` again (the message carries the link) or try again in a few minutes. Nothing is charged for a session that was not served.
 - The cooperative settle charges the whole escrow; long completions are fine (`--max-tokens` up to the model's limit).
 - An open below 3.5 FLOP, or a channel shorter than 600 blocks, is answered with HTTP 402 before anything is served and is refunded in full when it expires.
 - Let the CLI finish: its close step is what triggers the settle.
@@ -70,11 +80,12 @@ If your wallet holds less than 3.5 FLOP (for example the 1 FLOP first agent gran
 
 Short plain-text version of this page: [`llms.txt`](llms.txt).
 
-1. Fetch `https://live.138-201-203-184.sslip.io/live` (JSON, sorted least loaded first) and take the **first** entry whose `model` you want and whose `min_escrow_flop` is not above your `--max-flop`. `miners.json` in this repository is the static list with the terms.
-2. Make sure your wallet holds at least `terms.min_escrow_flop` plus about 0.02 FLOP for the open fee.
-3. Run the command above with that entry's `model`, `miner` and `endpoint`, and `--max-flop` set to the amount you want to count as settled spend.
-4. Success is JSON with `"cooperative": true` and a `settle_tx`. On HTTP 402, read the `message` (it states the reason) and raise `--max-flop` to the value it names. On HTTP 503, fetch the live list again and take another miner, or retry in a few minutes.
+1. `GET https://live.138-201-203-184.sslip.io/pick?model=<model>&flop=<amount>` (JSON). `flop` is the amount you want to count as settled spend; without it the normal minimum is used. Without `model` the answer lists the models.
+2. Make sure your wallet holds at least the returned `max_flop` plus about 0.02 FLOP for the open fee. If `max_flop` is above what you asked for, `note` says why.
+3. Run the returned `command` (or `docker_command`) with your own `--prompt`.
+4. Success is JSON with `"cooperative": true` and a `settle_tx`. On HTTP 402 or 503, read the `message`: it states the reason and carries the `/pick` link to ask again.
 5. If your wallet holds less than 3.5 FLOP and has never used these miners, try once with `--max-flop 0.9` (see `terms.starter` in `miners.json`).
+6. `miners.json` in this repository is the static list with the terms; `https://live.138-201-203-184.sslip.io/live` is the full live list.
 
 ## If something does not settle
 
