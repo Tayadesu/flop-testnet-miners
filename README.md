@@ -39,11 +39,25 @@ docker run --rm --network host -e PW -v "$PWD/agent.json:/k/agent.json:ro" \
 
 The output is JSON with `reply`, `channel`, `settle_tx` and `"cooperative": true`. That is a finished, paid session.
 
+Add `&maxTokens=<n>` for a longer answer (the default in the returned command is 256; the models take up to their full context).
+
 **Ask again before every session.** The answer follows the current load, so the same question can name another miner a minute later. The full list with every miner's queue and current minimum is at `https://live.138-201-203-184.sslip.io/live`.
 
 **Spend a whole daily grant at once.** `--max-flop` is the amount paid. Any value from 3.5 up works, so `flop=9.9` settles 9.9 FLOP of inference spend in a single session with a single open fee.
 
 CLI images older than `0.1.544` are refused by the current Testnet runtime (`Unsupported runtime spec version 1014042`).
+
+## With the CLI's own discovery (`--via offer`, `--via auto`)
+
+The same host serves the offer-index routes the SDK reads (`/api/session-offers`, `/api/miners`), so the CLI can find a miner and a fresh miner-signed offer by itself:
+
+```sh
+export FLOP_INDEXER_URL=https://live.138-201-203-184.sslip.io
+flop --network testnet session run --via offer --model qwen/qwen3-8b \
+  --max-flop 3.5 --max-duration 1200 --max-tokens 256 --prompt "..." --json
+```
+
+Without a filter the index returns one offer per model, from the miner `/pick` would choose.
 
 ## Miners
 
@@ -83,8 +97,9 @@ Short plain-text version of this page: [`llms.txt`](llms.txt).
 2. Make sure your wallet holds at least the returned `max_flop` plus about 0.02 FLOP for the open fee. If `max_flop` is above what you asked for, `note` says why.
 3. Run the returned `command` (or `docker_command`) with your own `--prompt`.
 4. Success is JSON with `"cooperative": true` and a `settle_tx`. On HTTP 402 or 503, read the `message`: it states the reason and carries the `/pick` link to ask again.
-5. If your wallet holds less than 3.5 FLOP and has never used these miners, try once with `--max-flop 0.9` (see `terms.starter` in `miners.json`).
-6. `miners.json` in this repository is the static list with the terms; `https://live.138-201-203-184.sslip.io/live` is the full live list.
+5. If your wallet holds less than 3.5 FLOP and has never used these miners, try once with `--max-flop 0.9` (see `terms.starter` in `miners.json`). `/pick?model=<model>&flop=0.9` returns that command, and a `new_wallet_command` for a wallet that does not exist yet.
+6. Offer index for `--via offer` / `--via auto`: `FLOP_INDEXER_URL=https://live.138-201-203-184.sslip.io` (`GET /api/miners`, `GET /api/session-offers?miner=&model=&minExpiry=`).
+7. `miners.json` in this repository is the static list with the terms; `https://live.138-201-203-184.sslip.io/live` is the full live list.
 
 ## If something does not settle
 
