@@ -1,8 +1,12 @@
 {
  "network": "flop-testnet",
  "genesis": "0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c43cfd800",
- "updated": "2026-11-30T11:00:00Z",
+ "updated": "2026-11-30T11:10:00Z",
  "cli_image": "ghcr.io/flop-labs/flop-core/cli:v0.1.544",
+ "pick": {
+  "url": "https://live.138-201-203-184.sslip.io/pick?model=<model>&flop=<amount>",
+  "returns": "one miner chosen for the current load (miner, endpoint, max_flop) and the command to run; ask again before every session"
+ },
  "terms": {
   "min_escrow_flop": 3.5,
   "min_escrow_note": "normal value; the minimum follows network conditions and demand and can be higher on a single miner or for a short time. Current value per miner: field min_escrow_flop in the live list",
