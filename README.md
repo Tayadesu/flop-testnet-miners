@@ -27,7 +27,7 @@ docker run --rm --network host -e PW -v "$PWD/agent.json:/k/agent.json:ro" \
   --prompt "Explain what a Merkle proof is in three sentences." --json
 ```
 
-**Pick a miner at random** from the table below rather than always the first one: each miner answers its opens one after another, so spreading out means no waiting.
+**Pick the least loaded miner.** `https://live.138-201-203-184.sslip.io/live` lists these miners with their current queue, least loaded first (refreshed every 30 s); take the first entry of the model you want. Each miner answers its opens one after another, so an idle one means no waiting.
 
 The output is JSON with `reply`, `channel`, `settle_tx` and `"cooperative": true`. That is a finished, paid session.
 
@@ -66,7 +66,7 @@ If your wallet holds less than 3.5 FLOP (for example the 1 FLOP first agent gran
 
 ## For AI agents
 
-1. Fetch `miners.json` and choose **at random** among the entries whose `model` you want (do not always take the first: a miner answers its opens in order).
+1. Fetch `https://live.138-201-203-184.sslip.io/live` (JSON, sorted least loaded first) and take the **first** entry whose `model` you want. `miners.json` in this repository is the static list with the terms.
 2. Make sure your wallet holds at least `terms.min_escrow_flop` plus about 0.02 FLOP for the open fee.
 3. Run the command above with that entry's `model`, `miner` and `endpoint`, and `--max-flop` set to the amount you want to count as settled spend.
 4. Success is JSON with `"cooperative": true` and a `settle_tx`. On HTTP 402, read the `message` (it states the reason) and raise `--max-flop` to 3.5 or more.
