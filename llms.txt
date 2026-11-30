@@ -10,4 +10,5 @@ Ten calibrated miners for direct inference sessions on FLOP Testnet: qwen/qwen3-
 
 One session: flop --network testnet session run --via force --miner <miner> --endpoint <endpoint> --model <model> --max-flop 3.5 --max-duration 1200 --prompt '...' --json
 Minimum escrow: 3.5 FLOP is the normal value; it follows network conditions and demand, and each entry of the live list has the current min_escrow_flop of that miner. HTTP 503 = not now: take another miner from the live list or retry in a few minutes.
+Recommended size: 7 FLOP or more (9.9 for a full daily grant). Larger sessions are served in more situations; when the network or a miner is busy, smaller ones are asked to wait.
 A finished session prints "cooperative": true and a settle_tx.
