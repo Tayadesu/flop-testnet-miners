@@ -1,6 +1,6 @@
 # FLOP Testnet miners (operator Tayadesu)
 
-Eleven calibrated miners for direct inference sessions on FLOP Testnet: qwen/qwen3-14b, qwen/qwen3-8b, qwen/qwen3-4b, qwen/qwen3-1.7b.
+Ten calibrated miners for direct inference sessions on FLOP Testnet: qwen/qwen3-14b, qwen/qwen3-8b, qwen/qwen3-4b, qwen/qwen3-1.7b.
 
 - Simplest: GET https://live.138-201-203-184.sslip.io/pick?model=<model>&flop=<amount>  -> one miner and the exact command to run (JSON). Ask again before every session.
 - Full live list (JSON): https://live.138-201-203-184.sslip.io/live
