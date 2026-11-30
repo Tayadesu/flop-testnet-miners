@@ -66,7 +66,6 @@ Without a filter the index returns one offer per model, from the miner `/pick` w
 | Model | Miner account | Endpoint |
 |---|---|---|
 | qwen/qwen3-14b | `5GHMyjJepG8u31p5GfMTV4sTLtixSFuoRCuPF9XNzeyVtQ1m` | `https://m16.138-201-203-184.sslip.io` |
-| qwen/qwen3-8b | `5FhWcieMmxQTPShrMwvirtjgDzYL8KSYg9bfimcgZG17RPkp` | `https://m7.138-201-203-184.sslip.io` |
 | qwen/qwen3-8b | `5GdiJAZLRpB4Ps3N8XsXCALwLgyrsSb5beV9xuZQsKevZmA3` | `https://m2.138-201-203-184.sslip.io` |
 | qwen/qwen3-4b | `5CXoZ2p3igZqQgTnTV4WGZ6raVqqEkoD8W94AfuRpeLPjMmY` | `https://m11.138-201-203-184.sslip.io` |
 | qwen/qwen3-4b | `5EXEoYuofvyav88PC1GY9oSWk3jpyQSSze3zvsQznz5Xc9No` | `https://m12.138-201-203-184.sslip.io` |
@@ -76,7 +75,7 @@ Without a filter the index returns one offer per model, from the miner `/pick` w
 | qwen/qwen3-1.7b | `5E4oVh671nX3nNrETJgFE7ducwJGrMwtApjwCxxpVxFmYz4e` | `https://m8.138-201-203-184.sslip.io` |
 | qwen/qwen3-1.7b | `5HEcct9aVtd6yY5WXH5QGYhaziKJJxFqTYe74d8Hg9ngUJih` | `https://m9.138-201-203-184.sslip.io` |
 
-These are all the miners behind `/pick`. You can also choose a row yourself and put its three values into `--model`, `--miner` and `--endpoint`.
+These are the miners behind `/pick`. A second `qwen/qwen3-8b` miner is not in this static table: it is given out by `/pick` and the live list whenever it has room. You can also choose a row yourself and put its three values into `--model`, `--miner` and `--endpoint`.
 
 ## Only have the first faucet grant?
 
