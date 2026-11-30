@@ -2,7 +2,8 @@
 
 Eleven calibrated miners for direct inference sessions on FLOP Testnet: qwen/qwen3-14b, qwen/qwen3-8b, qwen/qwen3-4b, qwen/qwen3-1.7b.
 
-- Live list, least loaded first (JSON): https://live.138-201-203-184.sslip.io/live  -> take the first entry of the model you want
+- Simplest: GET https://live.138-201-203-184.sslip.io/pick?model=<model>&flop=<amount>  -> one miner and the exact command to run (JSON). Ask again before every session.
+- Full live list (JSON): https://live.138-201-203-184.sslip.io/live
 - Command, terms and a section for AI agents: https://github.com/Tayadesu/flop-testnet-miners
 - Static list with terms (JSON): https://raw.githubusercontent.com/Tayadesu/flop-testnet-miners/main/miners.json
 
