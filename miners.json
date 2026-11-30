@@ -1,7 +1,7 @@
 {
  "network": "flop-testnet",
  "genesis": "0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c43cfd800",
- "updated": "2026-11-30T16:20:00Z",
+ "updated": "2026-11-30T16:40:00Z",
  "cli_image": "ghcr.io/flop-labs/flop-core/cli:v0.1.544",
  "pick": {
   "url": "https://live.138-201-203-184.sslip.io/pick?model=<model>&flop=<amount>",
@@ -19,6 +19,8 @@
  "terms": {
   "min_escrow_flop": 3.5,
   "min_escrow_note": "normal value; the minimum follows network conditions and demand and can be higher on a single miner or for a short time. Current value per miner: field min_escrow_flop in the live list",
+  "recommended_escrow_flop": 9.9,
+  "recommended_note": "larger sessions are served in more situations: when the network or a miner is busy, sessions of 7 FLOP or more are still taken while smaller ones are asked to wait",
   "turns_per_session": 1,
   "max_duration_seconds": 1200,
   "min_duration_blocks": 600,
