@@ -27,7 +27,7 @@ docker run --rm --network host -e PW -v "$PWD/agent.json:/k/agent.json:ro" \
   --prompt "Explain what a Merkle proof is in three sentences." --json
 ```
 
-**Pick the least loaded miner.** `https://live.138-201-203-184.sslip.io/live` lists these miners with their current queue, least loaded first (refreshed every 30 s); take the first entry of the model you want. Each miner answers its opens one after another, so an idle one means no waiting.
+**Pick the least loaded miner.** `https://live.138-201-203-184.sslip.io/live` lists these miners with their current queue, least loaded first (refreshed every 30 s); take the first entry of the model you want.
 
 The output is JSON with `reply`, `channel`, `settle_tx` and `"cooperative": true`. That is a finished, paid session.
 
