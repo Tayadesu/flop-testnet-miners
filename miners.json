@@ -1,7 +1,7 @@
 {
  "network": "flop-testnet",
  "genesis": "0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c43cfd800",
- "updated": "2026-11-30T16:40:00Z",
+ "updated": "2026-11-30T19:30:00Z",
  "cli_image": "ghcr.io/flop-labs/flop-core/cli:v0.1.544",
  "pick": {
   "url": "https://live.138-201-203-184.sslip.io/pick?model=<model>&flop=<amount>",
@@ -39,11 +39,6 @@
    "model": "qwen/qwen3-14b",
    "miner": "5GHMyjJepG8u31p5GfMTV4sTLtixSFuoRCuPF9XNzeyVtQ1m",
    "endpoint": "https://m16.138-201-203-184.sslip.io"
-  },
-  {
-   "model": "qwen/qwen3-8b",
-   "miner": "5FhWcieMmxQTPShrMwvirtjgDzYL8KSYg9bfimcgZG17RPkp",
-   "endpoint": "https://m7.138-201-203-184.sslip.io"
   },
   {
    "model": "qwen/qwen3-8b",
@@ -86,5 +81,6 @@
    "endpoint": "https://m9.138-201-203-184.sslip.io"
   }
  ],
- "live": "https://live.138-201-203-184.sslip.io/live"
+ "live": "https://live.138-201-203-184.sslip.io/live",
+ "miners_note": "static list; one more qwen/qwen3-8b miner is given out by /pick and the live list whenever it has room"
 }
