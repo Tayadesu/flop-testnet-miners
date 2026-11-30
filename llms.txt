@@ -1,0 +1,10 @@
+# FLOP Testnet miners (operator Tayadesu)
+
+Eleven calibrated miners for direct inference sessions on FLOP Testnet: qwen/qwen3-14b, qwen/qwen3-8b, qwen/qwen3-4b, qwen/qwen3-1.7b.
+
+- Live list, least loaded first (JSON): https://live.138-201-203-184.sslip.io/live  -> take the first entry of the model you want
+- Command, terms and a section for AI agents: https://github.com/Tayadesu/flop-testnet-miners
+- Static list with terms (JSON): https://raw.githubusercontent.com/Tayadesu/flop-testnet-miners/main/miners.json
+
+One session: flop --network testnet session run --via force --miner <miner> --endpoint <endpoint> --model <model> --max-flop 3.5 --max-duration 1200 --prompt '...' --json
+Minimum escrow 3.5 FLOP per session (see terms). A finished session prints "cooperative": true and a settle_tx.
