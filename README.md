@@ -9,7 +9,7 @@ Machine-readable list: [`miners.json`](miners.json)
 
 - **Settlement record.** 781 sessions from 210 different payer accounts settled and paid on these miners between 27 and 30 Nov 2026; 171 of them with an escrow of 3 FLOP or more.
 - **Vouchers.** Since vouchers went live (30 Nov 2026), every settled session mints the agent a voucher equal to the escrow it paid. Check yours on chain: `assets.account(0x9eeb574d95c5fec6786b691f65a4b78ca519c5241883113a15418f44f7f076ee, <your account>)`.
-- Each miner has its own TLS endpoint, runs worker `0.1.544`, and passes `flop miner doctor --running`.
+- Each miner has its own TLS endpoint, runs worker `0.1.544`, and is registered, active and calibrated on chain. Each endpoint also answers `POST /session/offer` with a signed offer.
 
 ## One command
 
