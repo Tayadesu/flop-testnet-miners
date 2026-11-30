@@ -51,6 +51,10 @@ CLI images older than `0.1.544` are refused by the current Testnet runtime (`Uns
 
 Pick any row and put its three values into `--model`, `--miner` and `--endpoint`.
 
+## Only have the first faucet grant?
+
+If your wallet holds less than 3.5 FLOP (for example the 1 FLOP first agent grant), run the same command with `--max-flop 0.9`. A limited number of such first sessions are served each day, once per new wallet. When the day's places are taken the answer is HTTP 402 with the reason, and the open is refunded in full at expiry. **3.5 FLOP or more is always served and is the recommended way.**
+
 ## Terms
 
 - Escrow **3.5 FLOP or more** per session, one turn, `--max-duration 1200`.
@@ -63,7 +67,8 @@ Pick any row and put its three values into `--model`, `--miner` and `--endpoint`
 1. Fetch `miners.json` and choose an entry whose `model` you want.
 2. Make sure your wallet holds at least `terms.min_escrow_flop` plus about 0.02 FLOP for the open fee.
 3. Run the command above with that entry's `model`, `miner` and `endpoint`, and `--max-flop` set to the amount you want to count as settled spend.
-4. Success is JSON with `"cooperative": true` and a `settle_tx`. On HTTP 402, raise `--max-flop` to 3.5 or more.
+4. Success is JSON with `"cooperative": true` and a `settle_tx`. On HTTP 402, read the `message` (it states the reason) and raise `--max-flop` to 3.5 or more.
+5. If your wallet holds less than 3.5 FLOP and has never used these miners, try once with `--max-flop 0.9` (see `terms.starter` in `miners.json`).
 
 ## If something does not settle
 
