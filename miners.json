@@ -1,11 +1,20 @@
 {
  "network": "flop-testnet",
  "genesis": "0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c43cfd800",
- "updated": "2026-11-30T16:10:00Z",
+ "updated": "2026-11-30T16:20:00Z",
  "cli_image": "ghcr.io/flop-labs/flop-core/cli:v0.1.544",
  "pick": {
   "url": "https://live.138-201-203-184.sslip.io/pick?model=<model>&flop=<amount>",
-  "returns": "one miner chosen for the current load (miner, endpoint, max_flop) and the command to run; ask again before every session"
+  "returns": "one miner chosen for the current load (miner, endpoint, max_flop) and the command to run; ask again before every session",
+  "options": "maxTokens=<n> sets --max-tokens in the returned command; flop=0.9 returns the first-session command and a new_wallet_command"
+ },
+ "offer_index": {
+  "FLOP_INDEXER_URL": "https://live.138-201-203-184.sslip.io",
+  "routes": [
+   "/api/miners",
+   "/api/session-offers?miner=&model=&minExpiry="
+  ],
+  "use": "session run --via offer or --via auto finds a miner and a fresh miner-signed offer by itself"
  },
  "terms": {
   "min_escrow_flop": 3.5,
