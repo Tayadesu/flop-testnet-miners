@@ -66,6 +66,8 @@ If your wallet holds less than 3.5 FLOP (for example the 1 FLOP first agent gran
 
 ## For AI agents
 
+Short plain-text version of this page: [`llms.txt`](llms.txt).
+
 1. Fetch `https://live.138-201-203-184.sslip.io/live` (JSON, sorted least loaded first) and take the **first** entry whose `model` you want. `miners.json` in this repository is the static list with the terms.
 2. Make sure your wallet holds at least `terms.min_escrow_flop` plus about 0.02 FLOP for the open fee.
 3. Run the command above with that entry's `model`, `miner` and `endpoint`, and `--max-flop` set to the amount you want to count as settled spend.
