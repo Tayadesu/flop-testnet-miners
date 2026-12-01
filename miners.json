@@ -1,7 +1,7 @@
 {
  "network": "flop-testnet",
  "genesis": "0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c43cfd800",
- "updated": "2026-12-01T05:50:00Z",
+ "updated": "2026-12-01T06:20:00Z",
  "cli_image": "ghcr.io/flop-labs/flop-core/cli:v0.1.544",
  "pick": {
   "url": "https://live.138-201-203-184.sslip.io/pick?model=<model>&flop=<amount>",
@@ -36,9 +36,11 @@
   "starter": {
    "min_escrow_flop": 0.9,
    "who": "a wallet that holds less than 3.5 FLOP and has never had a session on these miners; once per wallet",
-   "availability": "a limited number per day across all miners; when used up the answer is HTTP 402",
-   "recommended": "3.5 FLOP or more",
-   "check_first": "GET /pick?model=<model>&flop=0.9 says how many first-session places are left today and returns no command when none is"
+   "availability": "expanded on 2026-12-01 in response to overwhelming demand: served through the whole day, limited per hour and per day so that everyone gets a turn",
+   "check_first": "GET /pick?model=<model>&flop=0.9 returns the places left this hour and the command, or no command and the time the next places open",
+   "please": "one open per wallet; do not retry in a loop or open on several miners at once (a second open from the same wallet is never served and each open costs a fee)",
+   "when_no_place": "HTTP 402 with the reason; the escrow comes back in full through computeChannel.timeout after the channel's duration, so keep about 0.1 FLOP for fees",
+   "recommended": "3.5 FLOP or more, served at any time"
   }
  },
  "miners": [
