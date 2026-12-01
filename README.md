@@ -115,4 +115,4 @@ Short plain-text version of this page: [`llms.txt`](llms.txt).
 Open an issue in this repository, or comment in [flop-labs/network#1884](https://github.com/flop-labs/network/issues/1884) with the channel id; we answer with the miner-side record.
 
 ---
-Operated by Tayadesu (operator application flop-labs/network#605). Test FLOP has no monetary value. Drafted with AI assistance.
+Operated by Tayadesu (operator application flop-labs/network#605). Test FLOP has no monetary value.
