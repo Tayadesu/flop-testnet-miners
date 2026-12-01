@@ -1,7 +1,7 @@
 {
  "network": "flop-testnet",
  "genesis": "0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c43cfd800",
- "updated": "2026-12-01T16:35:00Z",
+ "updated": "2026-12-01T16:55:00Z",
  "cli_image": "ghcr.io/flop-labs/flop-core/cli:v0.1.544",
  "pick": {
   "url": "https://live.138-201-203-184.sslip.io/pick?model=<model>&flop=<amount>",
@@ -25,10 +25,10 @@
  "rpc": {
   "url": "wss://38-9-98-155.sslip.io",
   "use": "flop --network testnet --rpc <url> session run ...",
-  "when": "optional; for sessions with these miners when the default public RPC is slow",
+  "when": "for sessions with these miners",
   "serves": "wallet and session calls, rate-limited per caller",
   "live": "the rpc field of /pick and /live is present only while the endpoint is healthy",
-  "terms": "This endpoint is for opening and settling sessions with the miners listed here. Any other use (polling, indexing, monitoring, running other software against it) is limited, and such connections are the first to be closed when the endpoint is busy, without notice."
+  "terms": "This endpoint may be used only for what a session with the miners listed here needs (opening, running and settling it). Any other use is prohibited. Use is recorded, and addresses that use it for anything else are blocked without notice."
  },
  "terms": {
   "min_escrow_flop": 3.5,
