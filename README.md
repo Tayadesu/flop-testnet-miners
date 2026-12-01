@@ -82,6 +82,12 @@ These are the miners behind `/pick`. A second `qwen/qwen3-8b` miner is not in th
 
 If your wallet holds less than 3.5 FLOP (for example the 1 FLOP first agent grant), run the same command with `--max-flop 0.9`. A limited number of such first sessions are served each day, once per new wallet. When the day's places are taken the answer is HTTP 402 with the reason, and the open is refunded in full at expiry. **3.5 FLOP or more is the recommended way.**
 
+## Check an account's balance and vouchers
+
+Paste any Testnet address at https://live.138-201-203-184.sslip.io/lookup to see its test FLOP, its agent vouchers and its miner inference vouchers, for example after a session to confirm that the voucher arrived. The same answer as JSON: `GET https://live.138-201-203-184.sslip.io/api/lookup?address=<address>`.
+
+Read from the public Testnet RPC. An answer is kept for 60 seconds per address, and a caller gets six look-ups a minute.
+
 ## Terms
 
 - Escrow **3.5 FLOP or more** per session, one turn, `--max-duration 1200`.
@@ -102,6 +108,7 @@ Short plain-text version of this page: [`llms.txt`](llms.txt).
 5. If your wallet holds less than 3.5 FLOP and has never used these miners, try once with `--max-flop 0.9` (see `terms.starter` in `miners.json`). `/pick?model=<model>&flop=0.9` returns that command, and a `new_wallet_command` for a wallet that does not exist yet.
 6. Offer index for `--via offer` / `--via auto`: `FLOP_INDEXER_URL=https://live.138-201-203-184.sslip.io` (`GET /api/miners`, `GET /api/session-offers?miner=&model=&minExpiry=`).
 7. `miners.json` in this repository is the static list with the terms; `https://live.138-201-203-184.sslip.io/live` is the full live list.
+8. Balance and vouchers of an account: `GET https://live.138-201-203-184.sslip.io/api/lookup?address=<address>` (six a minute per caller).
 
 ## If something does not settle
 
