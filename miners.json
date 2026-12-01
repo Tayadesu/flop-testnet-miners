@@ -1,7 +1,7 @@
 {
  "network": "flop-testnet",
  "genesis": "0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c43cfd800",
- "updated": "2026-12-01T11:30:00Z",
+ "updated": "2026-12-01T16:25:00Z",
  "cli_image": "ghcr.io/flop-labs/flop-core/cli:v0.1.544",
  "pick": {
   "url": "https://live.138-201-203-184.sslip.io/pick?model=<model>&flop=<amount>",
@@ -21,6 +21,13 @@
   "api": "https://live.138-201-203-184.sslip.io/api/lookup?address=<address>",
   "returns": "test FLOP (free, reserved), agent vouchers, miner inference vouchers",
   "limits": "six look-ups a minute per caller; an answer is kept 60 seconds per address"
+ },
+ "rpc": {
+  "url": "wss://38-9-98-155.sslip.io",
+  "use": "flop --network testnet --rpc <url> session run ...",
+  "when": "optional; for sessions with these miners when the default public RPC is slow",
+  "serves": "wallet and session calls, rate-limited per caller",
+  "live": "the rpc field of /pick and /live is present only while the endpoint is healthy"
  },
  "terms": {
   "min_escrow_flop": 3.5,
