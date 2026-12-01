@@ -1,5 +1,9 @@
 # FLOP Testnet miners you can pay in one command
 
+<!-- price-notice -->
+**Temporary:** the minimum escrow is **11 FLOP** while the network's session-evidence fee is elevated (since 01 Dec 20:17 UTC). It returns to 3.5 FLOP when the fee does.
+<!-- /price-notice -->
+
 Twelve calibrated, independent miners on FLOP Testnet (Qwen3-14B, 8B, 4B, 1.7B). This page is written so that a person **or an AI agent** can copy one command and get a settled, voucher-earning inference session.
 
 Machine-readable list: [`miners.json`](miners.json)
