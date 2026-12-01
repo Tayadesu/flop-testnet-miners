@@ -1,7 +1,7 @@
 {
  "network": "flop-testnet",
  "genesis": "0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c43cfd800",
- "updated": "2026-12-01T03:50:00Z",
+ "updated": "2026-12-01T05:00:00Z",
  "cli_image": "ghcr.io/flop-labs/flop-core/cli:v0.1.544",
  "pick": {
   "url": "https://live.138-201-203-184.sslip.io/pick?model=<model>&flop=<amount>",
@@ -15,6 +15,12 @@
    "/api/session-offers?miner=&model=&minExpiry="
   ],
   "use": "session run --via offer or --via auto finds a miner and a fresh miner-signed offer by itself"
+ },
+ "lookup": {
+  "page": "https://live.138-201-203-184.sslip.io/lookup",
+  "api": "https://live.138-201-203-184.sslip.io/api/lookup?address=<address>",
+  "returns": "test FLOP (free, reserved), agent vouchers, miner inference vouchers",
+  "limits": "six look-ups a minute per caller; an answer is kept 60 seconds per address"
  },
  "terms": {
   "min_escrow_flop": 3.5,
