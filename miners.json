@@ -1,7 +1,7 @@
 {
  "network": "flop-testnet",
  "genesis": "0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c43cfd800",
- "updated": "2026-12-01T05:00:00Z",
+ "updated": "2026-12-01T05:50:00Z",
  "cli_image": "ghcr.io/flop-labs/flop-core/cli:v0.1.544",
  "pick": {
   "url": "https://live.138-201-203-184.sslip.io/pick?model=<model>&flop=<amount>",
@@ -31,13 +31,14 @@
   "max_duration_seconds": 1200,
   "min_duration_blocks": 600,
   "open_path": "force",
-  "below_minimum": "HTTP 402 with the reason, before anything is served; the open is refunded in full at expiry",
+  "below_minimum": "HTTP 402 with the reason, before anything is served; the escrow comes back through computeChannel.timeout after the channel's duration",
   "temporary_refusal": "HTTP 503 with a message: take another miner from the live list or retry in a few minutes; nothing is charged for a session that was not served",
   "starter": {
    "min_escrow_flop": 0.9,
    "who": "a wallet that holds less than 3.5 FLOP and has never had a session on these miners; once per wallet",
    "availability": "a limited number per day across all miners; when used up the answer is HTTP 402",
-   "recommended": "3.5 FLOP or more"
+   "recommended": "3.5 FLOP or more",
+   "check_first": "GET /pick?model=<model>&flop=0.9 says how many first-session places are left today and returns no command when none is"
   }
  },
  "miners": [
