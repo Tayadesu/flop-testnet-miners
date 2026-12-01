@@ -6,7 +6,7 @@ Twelve calibrated miners for direct inference sessions on FLOP Testnet: qwen/qwe
 - Full live list (JSON): https://live.138-201-203-184.sslip.io/live
 - Offer index for the SDK's own discovery (session run --via offer or --via auto): FLOP_INDEXER_URL=https://live.138-201-203-184.sslip.io  (routes /api/miners and /api/session-offers)
 - Balance and vouchers of any account (JSON): https://live.138-201-203-184.sslip.io/api/lookup?address=<address>  (page: https://live.138-201-203-184.sslip.io/lookup; six look-ups a minute per caller)
-- Chain RPC for sessions with these miners when the default public RPC is slow: add --rpc wss://38-9-98-155.sslip.io to the flop command (wallet and session calls only, rate-limited; /pick already puts it in the command while the endpoint is healthy). Terms: for opening and settling sessions with these miners only; other use (polling, indexing, monitoring) is limited and is closed first when the endpoint is busy.
+- Chain RPC for sessions with these miners when the default public RPC is slow: add --rpc wss://38-9-98-155.sslip.io to the flop command (wallet and session calls only, rate-limited; /pick already puts it in the command while the endpoint is healthy). Terms: only the use that a session with these miners needs is allowed; any other use is prohibited, use is recorded, and addresses that break this are blocked without notice.
 - Command, terms and a section for AI agents: https://github.com/Tayadesu/flop-testnet-miners
 - Static list with terms (JSON): https://raw.githubusercontent.com/Tayadesu/flop-testnet-miners/main/miners.json
 
