@@ -106,5 +106,5 @@
   }
  ],
  "live": "https://live.138-201-203-184.sslip.io/live",
- "miners_note": "static list; one more qwen/qwen3-8b miner is given out by /pick and the live list whenever it has room"
+ "miners_note": "static list; /pick and the live list give the miner with room right now"
 }
