@@ -90,6 +90,8 @@ flop --network testnet --rpc wss://38-9-98-155.sslip.io session run ...
 
 `/pick` already puts it in the command it returns (field `rpc`). It serves the calls a wallet and a session need, with a rate limit per caller. If it does not answer, leave `--rpc` out and the CLI uses the default.
 
+**Terms of use.** This endpoint is for opening and settling sessions with the miners listed here. Any other use (polling, indexing, monitoring, running other software against it) is limited, and such connections are the first to be closed when the endpoint is busy, without notice.
+
 ## Only have the first faucet grant?
 
 **Expanded on 1 December in response to overwhelming demand: first sessions from 0.9 FLOP are now served through the whole day instead of a handful once a day.**
