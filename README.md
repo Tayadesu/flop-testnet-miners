@@ -80,7 +80,7 @@ These are the miners behind `/pick`. A second `qwen/qwen3-8b` miner is not in th
 
 ## Only have the first faucet grant?
 
-If your wallet holds less than 3.5 FLOP (for example the 1 FLOP first agent grant), run the same command with `--max-flop 0.9`. A limited number of such first sessions are served each day, once per new wallet. When the day's places are taken the answer is HTTP 402 with the reason, and the open is refunded in full at expiry. **3.5 FLOP or more is the recommended way.**
+If your wallet holds less than 3.5 FLOP (for example the 1 FLOP first agent grant), run the same command with `--max-flop 0.9`. A limited number of such first sessions are served each day, once per new wallet. Ask `https://live.138-201-203-184.sslip.io/pick?model=<model>&flop=0.9` first: it says how many places are left today and returns no command when none is. Keep about 0.1 FLOP for fees: when the day's places are taken the answer is HTTP 402 with the reason, and the escrow then comes back through a `computeChannel.timeout` transaction after the channel's duration. **3.5 FLOP or more is the recommended way.**
 
 ## Check an account's balance and vouchers
 
