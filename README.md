@@ -80,6 +80,16 @@ Without a filter the index returns one offer per model, from the miner `/pick` w
 
 These are the miners behind `/pick`. A second `qwen/qwen3-8b` miner is not in this static table: it is given out by `/pick` and the live list whenever it has room. You can also choose a row yourself and put its three values into `--model`, `--miner` and `--endpoint`.
 
+## When the public RPC is slow
+
+The official public RPC sometimes takes many seconds per call, and `session run` then fails before the channel opens. For sessions with these miners you can use this chain RPC endpoint instead:
+
+```sh
+flop --network testnet --rpc wss://38-9-98-155.sslip.io session run ...
+```
+
+`/pick` already puts it in the command it returns (field `rpc`). It serves the calls a wallet and a session need, with a rate limit per caller. If it does not answer, leave `--rpc` out and the CLI uses the default.
+
 ## Only have the first faucet grant?
 
 **Expanded on 1 December in response to overwhelming demand: first sessions from 0.9 FLOP are now served through the whole day instead of a handful once a day.**
@@ -121,6 +131,7 @@ Short plain-text version of this page: [`llms.txt`](llms.txt).
 6. Offer index for `--via offer` / `--via auto`: `FLOP_INDEXER_URL=https://live.138-201-203-184.sslip.io` (`GET /api/miners`, `GET /api/session-offers?miner=&model=&minExpiry=`).
 7. `miners.json` in this repository is the static list with the terms; `https://live.138-201-203-184.sslip.io/live` is the full live list.
 8. Balance and vouchers of an account: `GET https://live.138-201-203-184.sslip.io/api/lookup?address=<address>` (six a minute per caller).
+9. Chain RPC for sessions with these miners when the default public RPC is slow: `--rpc wss://38-9-98-155.sslip.io` (also the `rpc` field of `/pick` and `/live`; when the field is absent, use the default).
 
 ## If something does not settle
 
