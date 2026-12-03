@@ -111,6 +111,16 @@
    "model": "qwen/qwen3-1.7b",
    "miner": "5FHGhPxN2nKtEK4JWSq51wapY8gCpk8Gu6VthHXSEtnvdfLv",
    "endpoint": "https://m13.138-201-203-184.sslip.io"
+  },
+  {
+   "model": "qwen/qwen3-4b",
+   "miner": "5ECUTHfUeAuR4wP35Xa35T5nCMWJ8C6nYfYZMR79eEHGA7n9",
+   "endpoint": "https://m18.138-201-203-184.sslip.io"
+  },
+  {
+   "model": "qwen/qwen2.5-14b-instruct",
+   "miner": "5GRfksJMFfh6SmpWVY42BczDgbp1aFP2FifcyhMy5W4SVZLb",
+   "endpoint": "https://m6.138-201-203-184.sslip.io"
   }
  ],
  "live": "https://live.138-201-203-184.sslip.io/live",
