@@ -21,7 +21,7 @@ You need Docker and a funded Testnet wallet file (the official wallet and faucet
 curl -s "https://live.138-201-203-184.sslip.io/pick?model=qwen/qwen3-8b&flop=3.5"
 ```
 
-The answer is JSON with one miner chosen for you right now (`miner`, `endpoint`, `max_flop`) and the full command in `command` (CLI) and `docker_command` (Docker). Models: `qwen/qwen3-14b`, `qwen/qwen3-8b`, `qwen/qwen3-4b`, `qwen/qwen3-1.7b`.
+The answer is JSON with one miner chosen for you right now (`miner`, `endpoint`, `max_flop`) and the full command in `command` (CLI) and `docker_command` (Docker). Models: `qwen/qwen3-14b`, `qwen/qwen3-8b`, `qwen/qwen3-4b`, `qwen/qwen3-1.7b`, `qwen/qwen2.5-14b-instruct`.
 
 **2. Run the command it returns**, with your own prompt. It has this form:
 
