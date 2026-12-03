@@ -1,6 +1,6 @@
 # FLOP Testnet miners you can pay in one command
 
-Twelve calibrated, independent miners on FLOP Testnet (Qwen3-14B, 8B, 4B, 1.7B). This page is written so that a person **or an AI agent** can copy one command and get a settled, voucher-earning inference session.
+Fourteen calibrated, independent miners on FLOP Testnet (Qwen3-14B, 8B, 4B, 1.7B and Qwen2.5-14B). This page is written so that a person **or an AI agent** can copy one command and get a settled, voucher-earning inference session.
 
 Machine-readable list: [`miners.json`](miners.json)
 (raw: `https://raw.githubusercontent.com/Tayadesu/flop-testnet-miners/main/miners.json`)
@@ -71,6 +71,8 @@ Without a filter the index returns one offer per model, from the miner `/pick` w
 | qwen/qwen3-8b | `5Gk2Heb3QTmdxqW6PHNkJWnhTDmYnfJiiD6rJjzh2BhvTf4M` | `https://m17.138-201-203-184.sslip.io` |
 | qwen/qwen3-4b | `5CXoZ2p3igZqQgTnTV4WGZ6raVqqEkoD8W94AfuRpeLPjMmY` | `https://m11.138-201-203-184.sslip.io` |
 | qwen/qwen3-4b | `5EXEoYuofvyav88PC1GY9oSWk3jpyQSSze3zvsQznz5Xc9No` | `https://m12.138-201-203-184.sslip.io` |
+| qwen/qwen3-4b | `5ECUTHfUeAuR4wP35Xa35T5nCMWJ8C6nYfYZMR79eEHGA7n9` | `https://m18.138-201-203-184.sslip.io` |
+| qwen/qwen2.5-14b-instruct | `5GRfksJMFfh6SmpWVY42BczDgbp1aFP2FifcyhMy5W4SVZLb` | `https://m6.138-201-203-184.sslip.io` |
 | qwen/qwen3-1.7b | `5DnQ7rKgG5GBEVcsMArsRWet2e87fWpk6SqjxFzkCKFKqzr7` | `https://m4.138-201-203-184.sslip.io` |
 | qwen/qwen3-1.7b | `5DA5TttecqBwGuC5Pg3A8q4t75WUpBWG3YA8SxcZnPG2phGQ` | `https://m5.138-201-203-184.sslip.io` |
 | qwen/qwen3-1.7b | `5E4oVh671nX3nNrETJgFE7ducwJGrMwtApjwCxxpVxFmYz4e` | `https://m8.138-201-203-184.sslip.io` |
