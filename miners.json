@@ -6,7 +6,7 @@
  "pick": {
   "url": "https://live.138-201-203-184.sslip.io/pick?model=<model>&flop=<amount>",
   "returns": "one miner chosen for the current load (miner, endpoint, max_flop) and the command to run; ask again before every session",
-  "options": "maxTokens=<n> sets --max-tokens in the returned command; flop=0.9 returns the first-session command and a new_wallet_command"
+  "options": "maxTokens=<n> sets --max-tokens in the returned command; flop=0.8 returns the first-session command and a new_wallet_command"
  },
  "offer_index": {
   "FLOP_INDEXER_URL": "https://live.138-201-203-184.sslip.io",
@@ -42,10 +42,10 @@
   "below_minimum": "HTTP 402 with the reason, before anything is served; the escrow comes back through computeChannel.timeout after the channel's duration",
   "temporary_refusal": "HTTP 503 with a message: take another miner from the live list or retry in a few minutes; nothing is charged for a session that was not served",
   "starter": {
-   "min_escrow_flop": 0.9,
+   "min_escrow_flop": 0.8,
    "who": "a wallet that holds less than 3.5 FLOP and has never had a session on these miners; once per wallet",
    "availability": "expanded on 2026-12-01 in response to overwhelming demand: served through the whole day, limited per hour and per day so that everyone gets a turn",
-   "check_first": "GET /pick?model=<model>&flop=0.9 returns the places left this hour and the command, or no command and the time the next places open",
+   "check_first": "GET /pick?model=<model>&flop=0.8 returns the places left this hour and the command, or no command and the time the next places open",
    "please": "one open per wallet; do not retry in a loop or open on several miners at once (a second open from the same wallet is never served and each open costs a fee)",
    "when_no_place": "HTTP 402 with the reason; the escrow comes back in full through computeChannel.timeout after the channel's duration, so keep about 0.1 FLOP for fees",
    "recommended": "3.5 FLOP or more, served at any time"
