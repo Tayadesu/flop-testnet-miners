@@ -33,13 +33,13 @@ docker run --rm --network host -e PW -v "$PWD/agent.json:/k/agent.json:ro" \
   --miner <miner from the answer> \
   --endpoint <endpoint from the answer> \
   --model qwen/qwen3-8b \
-  --max-flop 3.5 --max-duration 1200 --max-tokens 256 \
+  --max-flop 3.5 --max-duration 1200 --max-tokens 1024 \
   --prompt "Explain what a Merkle proof is in three sentences." --json
 ```
 
 The output is JSON with `reply`, `channel`, `settle_tx` and `"cooperative": true`. That is a finished, paid session.
 
-Add `&maxTokens=<n>` for a longer answer (the default in the returned command is 256; the models take up to their full context).
+Add `&maxTokens=<n>` for a longer answer (the default in the returned command is 1024; the models take up to their full context).
 
 **Ask again before every session.** The answer follows the current load, so the same question can name another miner a minute later. The full list with every miner's queue and current minimum is at `https://live.138-201-203-184.sslip.io/live`.
 
@@ -56,7 +56,7 @@ The same host serves the offer-index routes the SDK reads (`/api/session-offers`
 ```sh
 export FLOP_INDEXER_URL=https://live.138-201-203-184.sslip.io
 flop --network testnet session run --via offer --model qwen/qwen3-8b \
-  --max-flop 3.5 --max-duration 1200 --max-tokens 256 --prompt "..." --json
+  --max-flop 3.5 --max-duration 1200 --max-tokens 1024 --prompt "..." --json
 ```
 
 Without a filter the index returns one offer per model, from the miner `/pick` would choose.
