@@ -9,7 +9,7 @@ Machine-readable list: [`miners.json`](miners.json)
 
 - **Settlement record.** 781 sessions from 210 different payer accounts settled and paid on these miners between 27 and 30 Nov 2026; 171 of them with an escrow of 3 FLOP or more.
 - **Vouchers.** Since vouchers went live (30 Nov 2026), every settled session mints the agent a voucher equal to the escrow it paid. Check yours on chain: `assets.account(0x9eeb574d95c5fec6786b691f65a4b78ca519c5241883113a15418f44f7f076ee, <your account>)`.
-- Each miner has its own TLS endpoint, runs worker `0.1.544`, and is registered, active and calibrated on chain. Each endpoint also answers `POST /session/offer` with a signed offer.
+- Each miner has its own TLS endpoint, runs a worker release that supports the current Testnet runtime, and is registered, active and calibrated on chain. Each endpoint also answers `POST /session/offer` with a signed offer.
 
 ## One command
 
@@ -27,7 +27,7 @@ The answer is JSON with one miner chosen for you right now (`miner`, `endpoint`,
 
 ```sh
 docker run --rm --network host -e PW -v "$PWD/agent.json:/k/agent.json:ro" \
-  ghcr.io/flop-labs/flop-core/cli:v0.1.544 \
+  ghcr.io/flop-labs/flop-core/cli:v0.1.603 \
   --network testnet --keystore /k/agent.json --password-env PW \
   session run --via force \
   --miner <miner from the answer> \
@@ -43,11 +43,11 @@ Add `&maxTokens=<n>` for a longer answer (the default in the returned command is
 
 **Ask again before every session.** The answer follows the current load, so the same question can name another miner a minute later. The full list with every miner's queue and current minimum is at `https://live.138-201-203-184.sslip.io/live`.
 
-**A larger session is served in more situations.** 3.5 FLOP is the normal minimum, but when the network or a miner is busy only larger sessions are taken for a while. A session of 7 FLOP or more gets through at those times as well, and 9.9 FLOP is the size we recommend if you hold a full daily grant.
+**A larger session is served in more situations.** 3.5 FLOP is the normal minimum, but when the network or a miner is busy only larger sessions are taken for a while. A session of 7 FLOP or more gets through at those times as well.
 
-**Spend a whole daily grant at once.** `--max-flop` is the amount paid. Any value from 3.5 up works, so `flop=9.9` settles 9.9 FLOP of inference spend in a single session with a single open fee.
+**Leave room for the network fee.** Since the 4 December runtime upgrade the fee for opening a channel follows the chain's fee multiplier and can be 2 FLOP or more. `/pick` returns `network_open_fee_flop_now` and a `fee_note`: keep the escrow plus that margin in the wallet, otherwise the open fails with `FundsUnavailable`. Example: with 10 FLOP in the wallet and an open fee of 2 FLOP, use `--max-flop 7`.
 
-CLI images older than `0.1.544` are refused by the current Testnet runtime (`Unsupported runtime spec version 1014042`).
+CLI images older than `0.1.603` (npm CLI older than `0.11.0`) are refused by the current Testnet runtime (`Unsupported runtime spec version 1014047`).
 
 ## With the CLI's own discovery (`--via offer`, `--via auto`)
 
@@ -117,7 +117,7 @@ Short plain-text version of this page: [`llms.txt`](llms.txt).
 
 1. `GET https://live.138-201-203-184.sslip.io/pick?model=<model>&flop=<amount>` (JSON). `flop` is the amount you want to count as settled spend; without it the normal minimum is used. Without `model` the answer lists the models.
 2. Make sure your wallet holds at least the returned `max_flop` plus about 0.02 FLOP for the open fee. If `max_flop` is above what you asked for, `note` says why.
-3. Run the returned `command` (or `docker_command`) with your own `--prompt`. Prefer the largest amount you can spend in one session (`flop=9.9` for a full daily grant): larger sessions are served when smaller ones are asked to wait.
+3. Run the returned `command` (or `docker_command`) with your own `--prompt`. Prefer the largest amount you can spend in one session after leaving the network fee that `/pick` reports (`fee_note`): larger sessions are served when smaller ones are asked to wait.
 4. Success is JSON with `"cooperative": true` and a `settle_tx`. On HTTP 402 or 503, read the `message`: it states the reason and carries the `/pick` link to ask again.
 5. If your wallet holds less than 3.5 FLOP and has never used these miners, try once with `--max-flop 0.8` (see `terms.starter` in `miners.json`). `/pick?model=<model>&flop=0.8` returns that command, and a `new_wallet_command` for a wallet that does not exist yet.
 6. Offer index for `--via offer` / `--via auto`: `FLOP_INDEXER_URL=https://live.138-201-203-184.sslip.io` (`GET /api/miners`, `GET /api/session-offers?miner=&model=&minExpiry=`).
