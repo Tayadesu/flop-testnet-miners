@@ -37,7 +37,7 @@
   "recommended_note": "larger sessions are served in more situations: when the network or a miner is busy, sessions of 7 FLOP or more are still taken while smaller ones are asked to wait",
   "turns_per_session": 1,
   "max_duration_seconds": 1200,
-  "min_duration_blocks": 600,
+  "min_duration_blocks": 300,
   "open_path": "force",
   "below_minimum": "HTTP 402 with the reason, before anything is served; the escrow comes back through computeChannel.timeout after the channel's duration",
   "temporary_refusal": "HTTP 503 with a message: take another miner from the live list or retry in a few minutes; nothing is charged for a session that was not served"
