@@ -1,7 +1,7 @@
 {
  "network": "flop-testnet",
  "genesis": "0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c43cfd800",
- "updated": "2026-12-01T20:18:09Z",
+ "updated": "2026-12-07T17:42:03Z",
  "cli_image": "ghcr.io/flop-labs/flop-core/cli:v0.1.650",
  "pick": {
   "url": "https://live.138-201-203-184.sslip.io/pick?model=<model>&flop=<amount>",
@@ -31,7 +31,7 @@
   "terms": "This endpoint may be used only for what a session with the miners listed here needs (opening, running and settling it). Any other use is prohibited. Use is recorded, and addresses that use it for anything else are blocked without notice."
  },
  "terms": {
-  "min_escrow_flop": 1,
+  "min_escrow_flop": 0.8,
   "min_escrow_note": "normal value; the minimum follows network conditions and demand and can be higher on a single miner or for a short time. Current value per miner: field min_escrow_flop in the live list",
   "recommended_escrow_flop": 7,
   "recommended_note": "larger sessions are served in more situations: when the network or a miner is busy, sessions of 7 FLOP or more are still taken while smaller ones are asked to wait",
