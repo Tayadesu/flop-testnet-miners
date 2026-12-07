@@ -84,17 +84,7 @@ These are the miners behind `/pick`. A second `qwen/qwen3-8b` miner is not in th
 
 ## Only have the first faucet grant?
 
-**Expanded on 1 December in response to overwhelming demand: first sessions from 0.8 FLOP are now served through the whole day instead of a handful once a day.**
-
-If your wallet holds less than 1 FLOP (for example the 1 FLOP first agent grant) and has never had a session on these miners, it can run one first session with `--max-flop 0.8`.
-
-So that everyone gets a turn, the places are limited per hour and per day, once per wallet:
-
-1. Ask `https://live.138-201-203-184.sslip.io/pick?model=<model>&flop=0.8` first. It says how many places are left this hour and returns the miner and the command, or no command and the time the next places open.
-2. Run the returned command once. Please do not retry in a loop or open on several miners at once: a second open from the same wallet is never served, each open costs you a fee, and repeated opens take the places away from the next new wallet.
-3. Keep about 0.1 FLOP for fees. An open that arrives when no place is free is answered with HTTP 402 and the reason, and its escrow then comes back in full through a `computeChannel.timeout` transaction after the channel's duration.
-
-**1 FLOP or more is the recommended way** and is served at any time.
+Since 7 December a small session is served like any other: at any time, with no limit per wallet and no separate first-session places. With the 1 FLOP first grant, ask `https://live.138-201-203-184.sslip.io/pick?model=<model>&flop=0.9` and run the returned command once; keep about 0.05 FLOP for the fees.
 
 ## Check an account's balance and vouchers
 
@@ -119,7 +109,7 @@ Short plain-text version of this page: [`llms.txt`](llms.txt).
 2. Make sure your wallet holds at least the returned `max_flop` plus about 0.02 FLOP for the open fee. If `max_flop` is above what you asked for, `note` says why.
 3. Run the returned `command` (or `docker_command`) with your own `--prompt`. Prefer the largest amount you can spend in one session after leaving the network fee that `/pick` reports (`fee_note`): larger sessions are served when smaller ones are asked to wait.
 4. Success is JSON with `"cooperative": true` and a `settle_tx`. On HTTP 402 or 503, read the `message`: it states the reason and carries the `/pick` link to ask again.
-5. If your wallet holds less than 1 FLOP and has never used these miners, try once with `--max-flop 0.8` (see `terms.starter` in `miners.json`). `/pick?model=<model>&flop=0.8` returns that command, and a `new_wallet_command` for a wallet that does not exist yet.
+5. A wallet with only the 1 FLOP first grant: `/pick?model=<model>&flop=0.9` returns the command for it; such a session is served like any other.
 6. Offer index for `--via offer` / `--via auto`: `FLOP_INDEXER_URL=https://live.138-201-203-184.sslip.io` (`GET /api/miners`, `GET /api/session-offers?miner=&model=&minExpiry=`).
 7. `miners.json` in this repository is the static list with the terms; `https://live.138-201-203-184.sslip.io/live` is the full live list.
 8. Balance and vouchers of an account: `GET https://live.138-201-203-184.sslip.io/api/lookup?address=<address>` (six a minute per caller).
