@@ -98,7 +98,7 @@ Read from the public Testnet RPC. An answer is kept for 60 seconds per address, 
 - **The minimum follows network conditions and demand.** 1 FLOP is the normal value; it can be higher on a single miner or for a short time. `/pick` always names a miner that serves the amount you asked for; the live list shows the current `min_escrow_flop` of every miner.
 - HTTP 503 means "not now": ask `/pick` again (the message carries the link) or try again in a few minutes. Nothing is charged for a session that was not served.
 - The cooperative settle charges the whole escrow; long completions are fine (`--max-tokens` up to the model's limit).
-- An open below 1 FLOP, or a channel shorter than 600 blocks, is answered with HTTP 402 before anything is served and is refunded in full when it expires.
+- An open below the minimum, or a channel shorter than 300 blocks, is answered with HTTP 402 before anything is served and is refunded in full when it expires.
 - Let the CLI finish: its close step is what triggers the settle.
 
 ## For AI agents
