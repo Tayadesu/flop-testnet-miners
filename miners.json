@@ -1,7 +1,7 @@
 {
  "network": "flop-testnet",
  "genesis": "0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c43cfd800",
- "updated": "2026-12-29T14:09:09Z",
+ "updated": "2026-12-29T22:33:07Z",
  "cli_image": "ghcr.io/flop-labs/flop-core/cli:v0.1.650",
  "pick": {
   "url": "https://live.138-201-203-184.sslip.io/pick?model=<model>&flop=<amount>",
@@ -70,6 +70,11 @@
   },
   {
    "model": "qwen/qwen3-14b",
+   "miner": "5EXEoYuofvyav88PC1GY9oSWk3jpyQSSze3zvsQznz5Xc9No",
+   "endpoint": "https://m12.138-201-203-184.sslip.io"
+  },
+  {
+   "model": "qwen/qwen3-14b",
    "miner": "5FEQkKrDWbr6hXbYDgotTC8UafT1h2ahb3EjK1tNgnLox4ki",
    "endpoint": "https://m14.138-201-203-184.sslip.io"
   },
@@ -82,11 +87,6 @@
    "model": "qwen/qwen2.5-14b-instruct",
    "miner": "5HEcct9aVtd6yY5WXH5QGYhaziKJJxFqTYe74d8Hg9ngUJih",
    "endpoint": "https://m9.138-201-203-184.sslip.io"
-  },
-  {
-   "model": "qwen/qwen2.5-14b-instruct",
-   "miner": "5EXEoYuofvyav88PC1GY9oSWk3jpyQSSze3zvsQznz5Xc9No",
-   "endpoint": "https://m12.138-201-203-184.sslip.io"
   },
   {
    "model": "qwen/qwen2.5-14b-instruct",
