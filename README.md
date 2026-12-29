@@ -1,6 +1,6 @@
 # FLOP Testnet miners you can pay in one command
 
-Fourteen calibrated, independent miners on FLOP Testnet (Qwen3-14B, 8B, 4B and 1.7B). This page is written so that a person **or an AI agent** can copy one command and get a settled, voucher-earning inference session.
+Eleven calibrated, independent miners on FLOP Testnet (Qwen3-14B, Qwen2.5-14B-Instruct and Qwen3-4B). This page is written so that a person **or an AI agent** can copy one command and get a settled, voucher-earning inference session.
 
 Machine-readable list: [`miners.json`](miners.json)
 (raw: `https://raw.githubusercontent.com/Tayadesu/flop-testnet-miners/main/miners.json`)
@@ -18,10 +18,10 @@ You need Docker and a funded Testnet wallet file (the official wallet and faucet
 **1. Ask which miner to use.** Give the model and the amount you want to spend:
 
 ```sh
-curl -s "https://live.138-201-203-184.sslip.io/pick?model=qwen/qwen3-8b&flop=1"
+curl -s "https://live.138-201-203-184.sslip.io/pick?model=qwen/qwen3-14b&flop=3"
 ```
 
-The answer is JSON with one miner chosen for you right now (`miner`, `endpoint`, `max_flop`) and the full command in `command` (CLI) and `docker_command` (Docker). Models: `qwen/qwen3-14b`, `qwen/qwen3-8b`, `qwen/qwen3-4b`, `qwen/qwen3-1.7b`.
+The answer is JSON with one miner chosen for you right now (`miner`, `endpoint`, `max_flop`) and the full command in `command` (CLI) and `docker_command` (Docker). Models: `qwen/qwen3-14b`, `qwen/qwen2.5-14b-instruct`, `qwen/qwen3-4b`.
 
 **2. Run the command it returns**, with your own prompt. It has this form:
 
@@ -32,8 +32,8 @@ docker run --rm --network host -e PW -v "$PWD/agent.json:/k/agent.json:ro" \
   session run --via force \
   --miner <miner from the answer> \
   --endpoint <endpoint from the answer> \
-  --model qwen/qwen3-8b \
-  --max-flop 1 --max-duration 1200 --max-tokens 1024 \
+  --model qwen/qwen3-14b \
+  --max-flop 3 --max-duration 1200 --max-tokens 1024 \
   --prompt "Explain what a Merkle proof is in three sentences." --json
 ```
 
@@ -43,9 +43,9 @@ Add `&maxTokens=<n>` for a longer answer (the default in the returned command is
 
 **Ask again before every session.** The answer follows the current load, so the same question can name another miner a minute later. The full list with every miner's queue and current minimum is at `https://live.138-201-203-184.sslip.io/live`.
 
-**A larger session is served in more situations.** 1 FLOP is the normal minimum, but when the network or a miner is busy only larger sessions are taken for a while. A session of 3.5 FLOP or more gets through at those times as well.
+**A larger session is served in more situations.** `/pick` returns the current minimum for the model as `min_escrow_flop`; when the network or a miner is busy only larger sessions are taken for a while.
 
-**Leave room for the network fee.** Since the 7 December runtime upgrade the fee for opening a channel is well below 1 FLOP. `/pick` returns `network_open_fee_flop_now` and a `fee_note`: keep the escrow plus that margin in the wallet, otherwise the open fails with `FundsUnavailable`.
+**Leave room for the network fee.** The network fee for opening a channel changes with the load. `/pick` returns `network_open_fee_flop_now` and a `fee_note`: keep the escrow plus that margin in the wallet, otherwise the open fails with `FundsUnavailable`.
 
 CLI images older than `0.1.650` (npm CLI older than `0.11.1`) are refused by the current Testnet runtime (`Unsupported runtime spec version 1014049`).
 
@@ -55,8 +55,8 @@ The same host serves the offer-index routes the SDK reads (`/api/session-offers`
 
 ```sh
 export FLOP_INDEXER_URL=https://live.138-201-203-184.sslip.io
-flop --network testnet session run --via offer --model qwen/qwen3-8b \
-  --max-flop 1 --max-duration 1200 --max-tokens 1024 --prompt "..." --json
+flop --network testnet session run --via offer --model qwen/qwen3-14b \
+  --max-flop 3 --max-duration 1200 --max-tokens 1024 --prompt "..." --json
 ```
 
 Without a filter the index returns one offer per model, from the miner `/pick` would choose.
@@ -65,26 +65,23 @@ Without a filter the index returns one offer per model, from the miner `/pick` w
 
 | Model | Miner account | Endpoint |
 |---|---|---|
+| qwen/qwen3-14b | `5GdiJAZLRpB4Ps3N8XsXCALwLgyrsSb5beV9xuZQsKevZmA3` | `https://m2.138-201-203-184.sslip.io` |
 | qwen/qwen3-14b | `5GRfksJMFfh6SmpWVY42BczDgbp1aFP2FifcyhMy5W4SVZLb` | `https://m6.138-201-203-184.sslip.io` |
-| qwen/qwen3-14b | `5GHMyjJepG8u31p5GfMTV4sTLtixSFuoRCuPF9XNzeyVtQ1m` | `https://m16.138-201-203-184.sslip.io` |
-| qwen/qwen3-8b | `5GdiJAZLRpB4Ps3N8XsXCALwLgyrsSb5beV9xuZQsKevZmA3` | `https://m2.138-201-203-184.sslip.io` |
-| qwen/qwen3-8b | `5FhWcieMmxQTPShrMwvirtjgDzYL8KSYg9bfimcgZG17RPkp` | `https://m7.138-201-203-184.sslip.io` |
-| qwen/qwen3-8b | `5Gk2Heb3QTmdxqW6PHNkJWnhTDmYnfJiiD6rJjzh2BhvTf4M` | `https://m17.138-201-203-184.sslip.io` |
+| qwen/qwen3-14b | `5FhWcieMmxQTPShrMwvirtjgDzYL8KSYg9bfimcgZG17RPkp` | `https://m7.138-201-203-184.sslip.io` |
+| qwen/qwen3-14b | `5E4oVh671nX3nNrETJgFE7ducwJGrMwtApjwCxxpVxFmYz4e` | `https://m8.138-201-203-184.sslip.io` |
+| qwen/qwen3-14b | `5CXoZ2p3igZqQgTnTV4WGZ6raVqqEkoD8W94AfuRpeLPjMmY` | `https://m11.138-201-203-184.sslip.io` |
+| qwen/qwen3-14b | `5FEQkKrDWbr6hXbYDgotTC8UafT1h2ahb3EjK1tNgnLox4ki` | `https://m14.138-201-203-184.sslip.io` |
+| qwen/qwen3-14b | `5Gk2Heb3QTmdxqW6PHNkJWnhTDmYnfJiiD6rJjzh2BhvTf4M` | `https://m17.138-201-203-184.sslip.io` |
+| qwen/qwen2.5-14b-instruct | `5HEcct9aVtd6yY5WXH5QGYhaziKJJxFqTYe74d8Hg9ngUJih` | `https://m9.138-201-203-184.sslip.io` |
+| qwen/qwen2.5-14b-instruct | `5EXEoYuofvyav88PC1GY9oSWk3jpyQSSze3zvsQznz5Xc9No` | `https://m12.138-201-203-184.sslip.io` |
+| qwen/qwen2.5-14b-instruct | `5ECUTHfUeAuR4wP35Xa35T5nCMWJ8C6nYfYZMR79eEHGA7n9` | `https://m18.138-201-203-184.sslip.io` |
 | qwen/qwen3-4b | `5DA5TttecqBwGuC5Pg3A8q4t75WUpBWG3YA8SxcZnPG2phGQ` | `https://m5.138-201-203-184.sslip.io` |
-| qwen/qwen3-4b | `5CXoZ2p3igZqQgTnTV4WGZ6raVqqEkoD8W94AfuRpeLPjMmY` | `https://m11.138-201-203-184.sslip.io` |
-| qwen/qwen3-4b | `5EXEoYuofvyav88PC1GY9oSWk3jpyQSSze3zvsQznz5Xc9No` | `https://m12.138-201-203-184.sslip.io` |
-| qwen/qwen3-4b | `5FHGhPxN2nKtEK4JWSq51wapY8gCpk8Gu6VthHXSEtnvdfLv` | `https://m13.138-201-203-184.sslip.io` |
-| qwen/qwen3-4b | `5FEQkKrDWbr6hXbYDgotTC8UafT1h2ahb3EjK1tNgnLox4ki` | `https://m14.138-201-203-184.sslip.io` |
-| qwen/qwen3-4b | `5ECUTHfUeAuR4wP35Xa35T5nCMWJ8C6nYfYZMR79eEHGA7n9` | `https://m18.138-201-203-184.sslip.io` |
-| qwen/qwen3-1.7b | `5DnQ7rKgG5GBEVcsMArsRWet2e87fWpk6SqjxFzkCKFKqzr7` | `https://m4.138-201-203-184.sslip.io` |
-| qwen/qwen3-1.7b | `5E4oVh671nX3nNrETJgFE7ducwJGrMwtApjwCxxpVxFmYz4e` | `https://m8.138-201-203-184.sslip.io` |
-| qwen/qwen3-1.7b | `5HEcct9aVtd6yY5WXH5QGYhaziKJJxFqTYe74d8Hg9ngUJih` | `https://m9.138-201-203-184.sslip.io` |
 
-These are the miners behind `/pick`. A second `qwen/qwen3-8b` miner is not in this static table: it is given out by `/pick` and the live list whenever it has room. You can also choose a row yourself and put its three values into `--model`, `--miner` and `--endpoint`.
+These are the miners behind `/pick`. You can also choose a row yourself and put its three values into `--model`, `--miner` and `--endpoint`.
 
 ## Only have the first faucet grant?
 
-Since 7 December a small session is served like any other: at any time, with no limit per wallet and no separate first-session places. With the 1 FLOP first grant, ask `https://live.138-201-203-184.sslip.io/pick?model=<model>&flop=0.9` and run the returned command once; keep about 0.05 FLOP for the fees.
+Since 7 December a small session is served like any other: at any time, with no limit per wallet and no separate first-session places. With the first grant, ask `https://live.138-201-203-184.sslip.io/pick?model=<model>&flop=<amount>` with what the wallet holds minus the network fee the answer shows (`network_open_fee_flop_now`), and run the returned command once.
 
 ## Check an account's balance and vouchers
 
