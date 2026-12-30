@@ -73,8 +73,8 @@ Without a filter the index returns one offer per model, from the miner `/pick` w
 | qwen/qwen3-14b | `5EXEoYuofvyav88PC1GY9oSWk3jpyQSSze3zvsQznz5Xc9No` | `https://m12.138-201-203-184.sslip.io` |
 | qwen/qwen3-14b | `5FEQkKrDWbr6hXbYDgotTC8UafT1h2ahb3EjK1tNgnLox4ki` | `https://m14.138-201-203-184.sslip.io` |
 | qwen/qwen3-14b | `5Gk2Heb3QTmdxqW6PHNkJWnhTDmYnfJiiD6rJjzh2BhvTf4M` | `https://m17.138-201-203-184.sslip.io` |
+| qwen/qwen3-14b | `5ECUTHfUeAuR4wP35Xa35T5nCMWJ8C6nYfYZMR79eEHGA7n9` | `https://m18.138-201-203-184.sslip.io` |
 | qwen/qwen2.5-14b-instruct | `5HEcct9aVtd6yY5WXH5QGYhaziKJJxFqTYe74d8Hg9ngUJih` | `https://m9.138-201-203-184.sslip.io` |
-| qwen/qwen2.5-14b-instruct | `5ECUTHfUeAuR4wP35Xa35T5nCMWJ8C6nYfYZMR79eEHGA7n9` | `https://m18.138-201-203-184.sslip.io` |
 | qwen/qwen3-4b | `5DA5TttecqBwGuC5Pg3A8q4t75WUpBWG3YA8SxcZnPG2phGQ` | `https://m5.138-201-203-184.sslip.io` |
 
 These are the miners behind `/pick`. You can also choose a row yourself and put its three values into `--model`, `--miner` and `--endpoint`.
