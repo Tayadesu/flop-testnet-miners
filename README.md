@@ -27,7 +27,7 @@ The answer is JSON with one miner chosen for you right now (`miner`, `endpoint`,
 
 ```sh
 docker run --rm --network host -e PW -v "$PWD/agent.json:/k/agent.json:ro" \
-  ghcr.io/flop-labs/flop-core/cli:v0.1.650 \
+  ghcr.io/flop-labs/flop-core/cli:v0.1.928 \
   --network testnet --keystore /k/agent.json --password-env PW \
   session run --via force \
   --miner <miner from the answer> \
@@ -47,7 +47,7 @@ Add `&maxTokens=<n>` for a longer answer (the default in the returned command is
 
 **Leave room for the network fee.** The network fee for opening a channel changes with the load. `/pick` returns `network_open_fee_flop_now` and a `fee_note`: keep the escrow plus that margin in the wallet, otherwise the open fails with `FundsUnavailable`.
 
-CLI images older than `0.1.650` (npm CLI older than `0.11.1`) are refused by the current Testnet runtime (`Unsupported runtime spec version 1014049`).
+The current Testnet runtime (spec version `1014062`, live since 31 Dec 2026) refuses older CLI images with `Unsupported runtime spec version 1014062`; image `0.1.928` works. With npm, use the current `@flop-labs/cli` release.
 
 ## With the CLI's own discovery (`--via offer`, `--via auto`)
 
